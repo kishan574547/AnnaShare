@@ -1,0 +1,16 @@
+// AnnaShare Firestore security rules.
+//
+// ALL reads and writes go through the Express backend, which uses the
+// Firebase Admin SDK. The Admin SDK bypasses these rules entirely, so the
+// rules below simply DENY every direct client access — defence in depth.
+// If a bug ever let the browser talk to Firestore directly, it gets nothing.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default: deny everything for client SDKs.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

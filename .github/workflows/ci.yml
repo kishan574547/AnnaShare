@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck client
+        run: npm run build -w client
+
+      - name: Typecheck server
+        run: npx tsc -p server/tsconfig.json --noEmit
+
+      - name: Unit tests
+        run: |
+          npm test -w client
+          npm test -w server
+
+      - name: Install Firebase CLI
+        run: npm i -g firebase-tools
+
+      - name: API tests (Firestore emulator)
+        working-directory: server
+        run: npx firebase-tools emulators:exec --only firestore --project demo-annashare "npx vitest run"
