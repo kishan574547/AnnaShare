@@ -1,3 +1,55 @@
 @import "tailwindcss";
 
-/* Leaflet needs its own CSS; imported where the map is used (Phase 5). */
+@theme {
+  /* Deep forest / emerald / saffron / coral / cream — warm, alive palette */
+  --color-leaf: #0b3d2e;        /* deep forest */
+  --color-leaf-dark: #072a20;
+  --color-leaf-deep: #0a2f23;
+  --color-fresh: #16a36a;        /* emerald */
+  --color-turmeric: #ff9f1c;     /* saffron */
+  --color-chilli: #ef5d4a;       /* coral — urgency only */
+  --color-cream: #fcfbf7;        /* cream white */
+  --color-ink: #13231c;
+  --color-ink-soft: #50685c;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+
+html {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-cream);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Faint leaf pattern used on dark public sections */
+.leaf-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1.4'%3E%3Cpath d='M60 14c14 10 20 21 20 33a20 20 0 1 1-40 0c0-7 3.5-12.5 7-17 1.5 4.5 5 8.5 9 10-1.5-7.5-.5-15 4-26z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Dark forest gradient for public heroes */
+.forest-gradient {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(22, 163, 106, 0.35), transparent 60%),
+    radial-gradient(45rem 25rem at -10% 110%, rgba(255, 159, 28, 0.16), transparent 55%),
+    linear-gradient(160deg, #0b3d2e 0%, #0d4a37 55%, #0a2f23 100%);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-turmeric);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

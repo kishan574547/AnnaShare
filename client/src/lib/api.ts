@@ -31,3 +31,17 @@ export async function api<T = unknown>(
   }
   return data as T;
 }
+
+// Turn raw failures into messages a donor/NGO can act on.
+export function friendlyError(e: unknown): string {
+  if (e instanceof ApiError) {
+    if (e.status === 401) return "Your session expired — please log in again.";
+    if (e.status === 429) return "Too many attempts. Please wait a few minutes and try again.";
+    if (e.status === 503 || e.status === 502 || e.status === 504)
+      return "The server is waking up — this can take about a minute. Please retry.";
+    return e.message;
+  }
+  if (typeof navigator !== "undefined" && navigator.onLine === false)
+    return "No internet connection. Check your network and retry.";
+  return "Something went wrong. Please try again.";
+}
